@@ -1,5 +1,5 @@
 ---
-description: Runs a full literature review pipeline on a topic — wide search, triage, deep extraction, thematic synthesis, adversarial critique, citation verification, final formatting.
+description: Runs a full literature review pipeline on a topic — wide search, triage, deep extraction, thematic synthesis, adversarial critique, citation verification, final formatting, executive summary.
 ---
 
 Orchestrate the sequence below. Do not skip the scoping step — a full pipeline run burns significant search budget, so scope it correctly before running the rest.
@@ -25,4 +25,6 @@ Orchestrate the sequence below. Do not skip the scoping step — a full pipeline
 
 9. Invoke `formatting-output`.
 
-10. Present the final document to the user, and separately surface: any unverified citations, and `literature-critique`'s last set of notes if the correction loop didn't fully resolve them.
+10. Invoke `executive-summary` on `review/literature-review-final.md`, passing `literature-critique`'s last set of notes along if the correction loop didn't fully resolve them, so its one-line reliability note reflects that.
+
+11. Present the final document to the user, together with the executive summary, and separately surface: any unverified citations, and `literature-critique`'s last set of notes if the correction loop didn't fully resolve them.
