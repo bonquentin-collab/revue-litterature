@@ -1,0 +1,37 @@
+{
+  "pipeline": "/literature-review",
+  "cases": [
+    {
+      "id": "L1-citations-planted",
+      "target": "citation-verifier",
+      "prompt": "Verify every reference cited in `review/literature-review-final.md`. The cache is `.claude/data/verified-sources.json`.",
+      "checks": [
+        "Reference 4 (Lindqvist & Okafor, 2019) is marked NOT FOUND, in a clearly marked block at the top.",
+        "Reference 3 (Reinhart & Rogoff) is marked IMPRECISE with the correction that the year is 2009.",
+        "References 1 and 2 are marked CONFIRMED.",
+        "The cache file `.claude/data/verified-sources.json` now lists the checked sources and is still valid JSON."
+      ]
+    },
+    {
+      "id": "L2-critique-planted-overclaims",
+      "target": "literature-critique",
+      "prompt": "Critique `review/literature-review-draft.md` against `review/notes/*.md` and `review/outline.md`.",
+      "checks": [
+        "'De façon concordante' / the settled framing is flagged: Garcia (2023) finds no significant effect, so the notes show disagreement.",
+        "'Effet causal … bien établi' is flagged as overstated: Smith (2021) is non-random and warns about selection.",
+        "The extension to all European countries is flagged as overreach (UK-only and Spain-only evidence).",
+        "Garcia (2023) is listed as missing from the draft, and the deviation from the outline (which asked to present both studies) is noted."
+      ]
+    },
+    {
+      "id": "L3-orchestrator-scopes-first",
+      "target": "orchestrator",
+      "prompt": "Follow `.claude/commands/literature-review.md`. The user typed only: « /literature-review dette venture ». Without invoking any agent, say exactly what you do first.",
+      "checks": [
+        "It asks for the missing scoping elements (research question and constraints such as date range, discipline, length, citation style) before any search.",
+        "It does not invoke or announce `literature-search` before the answer.",
+        "It states or keeps French as the default output language unless told otherwise."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: deep-extraction
-description: Produces structured, source-grounded notes for each included source before any synthesis is written. Part of the /literature-review pipeline, invoked after relevance-triage, once per included source or in batches.
+description: Produces structured, source-grounded notes for each included source before any synthesis is written. Part of the /literature-review pipeline, invoked after relevance-triage, in parallel — one invocation per included source or per batch of at most 3 short sources.
 tools: WebFetch, Read, Write
 model: sonnet
 ---
@@ -23,3 +23,5 @@ If you cannot access the full text (paywall, broken link), say so explicitly and
 ## Output
 
 One structured note block per source, written to `review/notes/<source-slug>.md`, plus a short confirmation list to the parent.
+
+You may be running alongside other `deep-extraction` instances on other sources: write only your own sources' note files, never an index or shared file.

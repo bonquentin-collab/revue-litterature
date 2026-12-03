@@ -9,7 +9,7 @@ A domain-agnostic pipeline for producing the highest-quality literature review C
   agents/
     literature-search.md    → wide net across academic/policy sources, multiple rounds + snowball sampling
     relevance-triage.md     → screens and ranks candidates (separate from search, on purpose)
-    deep-extraction.md      → structured, source-grounded notes per included source
+    deep-extraction.md      → structured, source-grounded notes per included source (run in parallel, at most 5 at a time)
     structure-architect.md  → derives the hierarchical outline from the notes, before any prose is written
     thematic-synthesis.md   → writes the actual review, following that outline
     literature-critique.md  → adversarial QA: checks the draft against the notes, hunts for cherry-picking
@@ -59,3 +59,8 @@ Type `/critique-review` and give it the document path. It runs `external-review-
 - `deep-extraction` and `citation-verifier` deliberately avoid quoting sources at length — paraphrase only, short phrases at most — both for citation integrity and to stay well clear of copyright issues if a review is ever shared externally.
 - Like the historical-briefing critic, `literature-critique`, `citation-verifier`, and `external-review-auditor` are themselves LLM-based and web-search-backed — a serious vigilance layer, not an infallible one. Treat unresolved flags in the final output as things worth a human look, not settled either way.
 - `external-review-auditor` works with a fraction of the research budget the original review had (it's auditing, not re-researching from scratch) — treat its "worth checking" flags accordingly, distinctly from its confirmed findings.
+
+## Hooks and evals
+
+- `.claude/hooks/` — before any write, refuse content that looks like a credential; after any edit, refuse a `.json` file that no longer parses (this protects the `verified-sources.json` cache, which every later review relies on).
+- `evals/` and `/run-evals` — a few cases with a known correct outcome (an invented citation, a wrong year, planted overclaims in a draft, the scoping stop). Run `/run-evals before …` and `/run-evals after …` around any change to an agent, a command or a model, and keep the change only if the score holds.
