@@ -10,7 +10,7 @@ Orchestrate the sequence below. Do not skip the scoping step — a full pipeline
 
 3. Invoke `relevance-triage` on the candidates. If it returns a non-trivial GAPS list, re-invoke `literature-search` with those specific angles before continuing.
 
-4. Invoke `deep-extraction` on every INCLUDEd source.
+4. Invoke `deep-extraction` on every INCLUDEd source **in parallel**: each source is independent, so extracting them one after the other only adds latency. Give each invocation one source (or a batch of at most 3 short sources), and run **at most 5 invocations at a time**; launch the next batch when one finishes. If more than 40 sources were INCLUDEd, stop and ask the user whether to tighten the triage before spending the extraction budget.
 
 5. Invoke `structure-architect` to produce `review/outline.md` from the notes.
 
